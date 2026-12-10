@@ -267,9 +267,9 @@ code {
   transform: scale(1.05);
   background-color: var(--color-primary-500);
   border-color: var(--color-primary-500);
-  
-  box-shadow: 
-    0 0 16px 2px oklch(from var(--color-primary-400) l c h / 0.5), 
+
+  box-shadow:
+    0 0 16px 2px oklch(from var(--color-primary-400) l c h / 0.5),
     0 0 4px 1px var(--color-primary-400),
     var(--shadow-md);
 }
@@ -283,8 +283,8 @@ code {
 .btn-primary:active {
   color: var(--color-primary-foreground);
   transform: scale(0.96);
-  box-shadow: 
-    0 0 8px 1px oklch(from var(--color-primary-400) l c h / 0.4), 
+  box-shadow:
+    0 0 8px 1px oklch(from var(--color-primary-400) l c h / 0.4),
     var(--shadow-sm);
 }
 
@@ -316,7 +316,7 @@ code {
   border-color: var(--color-primary-400);
   background-color: var(--color-surface);
   color: var(--color-primary-400);
-  box-shadow: 
+  box-shadow:
     0 0 12px 1px oklch(from var(--color-primary-400) l c h / 0.2),
     var(--shadow-sm);
 }
@@ -841,7 +841,7 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
 .connected-timeline .timeline-item::before {
   content: "";
   position: absolute;
-  left: -2.15rem; 
+  left: -2.15rem;
   top: 0.35rem;
   width: 0.85rem;
   height: 0.85rem;
@@ -1064,7 +1064,7 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 1.5rem; 
+  margin-bottom: 1.5rem;
 }
 
 .project-tags span {
@@ -1086,7 +1086,7 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
 }
 
 .project-row .project-links {
-  margin-top: auto; 
+  margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--border-color);
 }
