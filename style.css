@@ -282,7 +282,8 @@ main > * {
   --tab-r: var(--radius-card);
   --tab-r2: var(--radius);
   position: relative;
-  display: inline-block;
+  display: block;
+  width: fit-content;
   font-size: var(--fs-caption);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -329,7 +330,7 @@ main > * {
     var(--tab-r2) var(--tab-r2),
     var(--tab-r) var(--tab-r),
     1px calc(100% - var(--tab-r) - var(--tab-r2)),
-    calc(100% - var(--tab-r) - var(--tab-r2) - var(--tab-r) - 1px) 1px,
+    calc(100% - var(--tab-r) - var(--tab-r2) - var(--tab-r) + 2px) 1px,
     calc(100% - var(--tab-r)) 100%;
   background-position:
     0 0,
@@ -337,7 +338,7 @@ main > * {
     var(--tab-r) 100%,
     100% 100%,
     var(--tab-r) var(--tab-r),
-    calc(100% - var(--tab-r) - 1px) 100%,
+    calc(100% - var(--tab-r) + 2px) 100%,
     var(--tab-r) 0;
 }
 
