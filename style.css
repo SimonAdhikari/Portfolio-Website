@@ -1093,8 +1093,9 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
 
 .project-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
 }
 
 .project-links a {
