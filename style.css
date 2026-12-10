@@ -1,19 +1,17 @@
 :root {
   color-scheme: light;
-
-  /* Light values are the fallback for browsers without light-dark() (see @supports below) */
-  --color-primary-400: #4f46e5;
-  --color-primary-500: #4338ca;
-  --color-primary-foreground: white;
-  --color-neutral: white;
-  --color-neutral-foreground: #1e293b;
-  --color-surface: #fafafa;
-  --border-color: #e2e8f0;
-  --border-input: #64748b;
-  --color-focus: #4338ca;
-  --color-error: #b91c1c;
-  --color-success: #15803d;
-  --text-muted-color: #475569;
+  --color-primary-400: #18181b;
+  --color-primary-500: #000000;
+  --color-primary-foreground: #ffffff;
+  --color-neutral: #ffffff;
+  --color-neutral-foreground: #09090b;
+  --color-surface: #f4f4f5;
+  --border-color: #e4e4e7;
+  --border-input: #a1a1aa;
+  --color-focus: #18181b;
+  --color-error: #e11d48;
+  --color-success: #10b981;
+  --text-muted-color: #52525b;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 8px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.08);
@@ -32,17 +30,24 @@
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
-  transition:
-    background-color 0.45s ease,
-    border-color 0.45s ease,
-    color 0.45s ease,
-    fill 0.45s ease,
-    box-shadow 0.45s ease;
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, fill 0.45s ease, box-shadow 0.45s ease;
 }
 
 /* Theme is resolved to data-theme="dark"|"light" before first paint (inline script in index.html) */
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --color-primary-400: #ffffff;
+  --color-primary-500: #e4e4e7;
+  --color-primary-foreground: #000000;
+  --color-neutral: #18181b;
+  --color-neutral-foreground: #fafafa;
+  --color-surface: #000000;
+  --border-color: #27272a;
+  --border-input: #52525b;
+  --color-focus: #ffffff;
+  --color-error: #fb7185;
+  --color-success: #34d399;
+  --text-muted-color: #a1a1aa;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.3);
   --shadow-md: 0 4px 8px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.4);
   --shadow-lg: 0 8px 16px rgb(0 0 0 / 0.4), 0 24px 48px rgb(0 0 0 / 0.5);
@@ -50,35 +55,18 @@ html.theme-switching *::after {
 
 @supports (color: light-dark(white, black)) {
   :root {
-    --color-primary-400: light-dark(#4f46e5, #818cf8);
-    --color-primary-500: light-dark(#4338ca, #a5b4fc);
-    --color-primary-foreground: light-dark(white, #121212);
-    --color-neutral: light-dark(white, #1e1e1e);
-    --color-neutral-foreground: light-dark(#1e293b, #e5e7eb);
-    --color-surface: light-dark(#fafafa, #121212);
-    --border-color: light-dark(#e2e8f0, #2a2a2a);
-    --border-input: light-dark(#64748b, #9ca3af);
-    --color-focus: light-dark(#4338ca, #a5b4fc);
-    --color-error: light-dark(#b91c1c, #f87171);
-    --color-success: light-dark(#15803d, #4ade80);
-    --text-muted-color: light-dark(#475569, #9ca3af);
-  }
-}
-
-@supports not (color: light-dark(white, black)) {
-  :root[data-theme="dark"] {
-    --color-primary-400: #818cf8;
-    --color-primary-500: #a5b4fc;
-    --color-primary-foreground: #121212;
-    --color-neutral: #1e1e1e;
-    --color-neutral-foreground: #e5e7eb;
-    --color-surface: #121212;
-    --border-color: #2a2a2a;
-    --border-input: #9ca3af;
-    --color-focus: #a5b4fc;
-    --color-error: #f87171;
-    --color-success: #4ade80;
-    --text-muted-color: #9ca3af;
+    --color-primary-400: light-dark(#18181b, #ffffff);
+    --color-primary-500: light-dark(#000000, #e4e4e7);
+    --color-primary-foreground: light-dark(#ffffff, #000000);
+    --color-neutral: light-dark(#ffffff, #18181b);
+    --color-neutral-foreground: light-dark(#09090b, #fafafa);
+    --color-surface: light-dark(#f4f4f5, #000000);
+    --border-color: light-dark(#e4e4e7, #27272a);
+    --border-input: light-dark(#a1a1aa, #52525b);
+    --color-focus: light-dark(#18181b, #ffffff);
+    --color-error: light-dark(#e11d48, #fb7185);
+    --color-success: light-dark(#10b981, #34d399);
+    --text-muted-color: light-dark(#52525b, #a1a1aa);
   }
 }
 
