@@ -277,20 +277,10 @@ main > * {
 }
 
 .section-heading {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
   font-size: var(--fs-caption);
   font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
-}
-
-.section-heading::after {
-  content: "";
-  height: 1px;
-  background: var(--border-color);
-  flex: 1;
 }
 
 /* Layout: sticky rail (desktop) / top bar (mobile) + scrolling content */
