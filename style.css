@@ -293,12 +293,6 @@ main > * {
   flex: 1;
 }
 
-.sub-heading {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin: 2.25rem 0 0.5rem;
-}
-
 /* Layout: sticky rail (desktop) / top bar (mobile) + scrolling content */
 
 .rail {
@@ -682,7 +676,6 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
 /* About: info rows, timeline rows, skills lists */
 
 .info-list {
-  margin-bottom: 0.5rem;
   padding-inline: 1rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
