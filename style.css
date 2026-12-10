@@ -1091,6 +1091,12 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   border-top: 1px solid var(--border-color);
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
 .project-links a {
   display: inline-flex;
   align-items: center;
@@ -1099,6 +1105,14 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   color: var(--color-primary-400);
   touch-action: manipulation;
   transition: color 0.2s ease;
+}
+
+.project-link-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--text-muted-color);
 }
 
 .project-links a:hover {
