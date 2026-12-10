@@ -288,11 +288,15 @@ main > * {
   margin-bottom: 1.5rem;
 }
 
-/* Stepped tab: drop from the top border, then a line across at heading mid-height.
-   ::before height must match .section padding-top plus half the heading line-height. */
+/* Folder tab: heading sits in the raised tab at top-left; the card's top edge
+   drops at the step and continues across at heading mid-height.
+   ::before height must match .section padding-top plus half the heading line-height.
+   ::after paints the page background over the card's top-right strip so the
+   outline itself steps down; its bottom border is the lowered top edge. */
 .section-heading::before {
   content: "";
   position: absolute;
+  z-index: 1;
   left: calc(100% + 4rem);
   bottom: 50%;
   width: 1px;
@@ -304,10 +308,11 @@ main > * {
   content: "";
   position: absolute;
   left: calc(100% + 4rem);
-  top: 50%;
-  height: 1px;
-  background: var(--border-color);
-  width: calc(100cqw - 100% - 4rem + clamp(1.25rem, 3vw, 1.75rem));
+  bottom: 50%;
+  height: calc(clamp(1.75rem, 4vw, 2.5rem) + 0.575em + 1px);
+  width: calc(100cqw - 100% - 4rem + clamp(1.25rem, 3vw, 1.75rem) + 1px);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--border-color);
 }
 
 /* Layout: sticky rail (desktop) / top bar (mobile) + scrolling content */
