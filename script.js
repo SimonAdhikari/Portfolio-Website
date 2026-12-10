@@ -1,0 +1,344 @@
+// Theme switcher (initial theme resolved by inline script in <head>)
+const themeToggle = document.getElementById("theme-toggle");
+const themeIconMoon = document.getElementById("theme-icon-moon");
+const themeIconSun = document.getElementById("theme-icon-sun");
+
+function syncThemeToggle() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeIconMoon.hidden = isDark;
+  themeIconSun.hidden = !isDark;
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+let themeSwitchTimer = null;
+function applyTheme(next) {
+  document.documentElement.classList.add("theme-switching");
+  document.documentElement.dataset.theme = next;
+  clearTimeout(themeSwitchTimer);
+  themeSwitchTimer = setTimeout(() => {
+    document.documentElement.classList.remove("theme-switching");
+  }, 500);
+}
+
+themeToggle.addEventListener("click", () => {
+  const next =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem("theme", next);
+  } catch (e) {}
+  syncThemeToggle();
+});
+syncThemeToggle();
+
+// Follow OS changes only until the visitor picks a theme manually
+try {
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (e) => {
+      if (!localStorage.getItem("theme")) {
+        applyTheme(e.matches ? "dark" : "light");
+        syncThemeToggle();
+      }
+    });
+} catch (e) {}
+
+// Mobile nav: button only appears at small widths (JS reveals it, so no-JS keeps nav visible)
+const navToggle = document.getElementById("nav-toggle");
+const railNav = document.getElementById("rail-nav");
+const smallNavQuery = window.matchMedia("(max-width: 1023px)");
+let navOpen = false;
+
+function syncMobileNav() {
+  navToggle.hidden = !smallNavQuery.matches;
+  railNav.classList.toggle("collapsed", smallNavQuery.matches && !navOpen);
+  navToggle.setAttribute("aria-expanded", String(navOpen));
+}
+
+navToggle.addEventListener("click", () => {
+  navOpen = !navOpen;
+  syncMobileNav();
+});
+railNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navOpen = false;
+    syncMobileNav();
+  });
+});
+document.addEventListener("click", (e) => {
+  if (
+    navOpen &&
+    !railNav.contains(e.target) &&
+    !navToggle.contains(e.target)
+  ) {
+    navOpen = false;
+    syncMobileNav();
+  }
+});
+smallNavQuery.addEventListener("change", () => {
+  navOpen = false;
+  syncMobileNav();
+});
+syncMobileNav();
+
+// Auto-hide fixed header buttons (theme, portrait menu) scrolling down; show scrolling up
+let lastScrollY = window.scrollY;
+let headerTicking = false;
+function syncHeaderVisibility() {
+  const y = window.scrollY;
+  if (y < 10 || y < lastScrollY - 5) {
+    document.body.classList.remove("header-hidden");
+  } else if (y > lastScrollY + 5 && y > 120) {
+    document.body.classList.add("header-hidden");
+    if (navOpen) {
+      navOpen = false;
+      syncMobileNav();
+    }
+  }
+  lastScrollY = y;
+  headerTicking = false;
+}
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!headerTicking) {
+      headerTicking = true;
+      requestAnimationFrame(syncHeaderVisibility);
+    }
+  },
+  { passive: true }
+);
+// Keyboard focus must never land on invisible buttons
+document.addEventListener("focusin", (e) => {
+  if (
+    e.target === themeToggle ||
+    e.target === navToggle
+  ) {
+    document.body.classList.remove("header-hidden");
+  }
+});
+
+// Scroll-spy: highlight the nav link for the section currently in view
+const spyLinks = new Map(
+  [...railNav.querySelectorAll('a[href^="#"]')].map((link) => [
+    link.getAttribute("href").slice(1),
+    link,
+  ])
+);
+function setActiveSection(id) {
+  spyLinks.forEach((link, sectionId) => {
+    const isActive = sectionId === id;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) setActiveSection(entry.target.id);
+    });
+  },
+  { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+);
+spyLinks.forEach((_, id) => {
+  const section = document.getElementById(id);
+  if (section) sectionObserver.observe(section);
+});
+
+// Contact confirmation dialog: notify where the action leads, ask Continue/Cancel
+const contactDialog = document.getElementById("contact-dialog");
+const contactDialogText = document.getElementById("contact-dialog-text");
+const contactDialogTitle = document.getElementById("contact-dialog-title");
+const contactDialogProceed = document.getElementById("contact-dialog-proceed");
+const contactDialogCancel = document.getElementById("contact-dialog-cancel");
+let pendingHref = null;
+let pendingFromForm = false;
+let pendingNewTab = false;
+
+function askBeforeContact(text, href, fromForm = false, newTab = false) {
+  contactDialogTitle.textContent = newTab
+    ? "Open in a new tab?"
+    : "Open your email app?";
+  contactDialogText.textContent = text;
+  pendingHref = href;
+  pendingFromForm = fromForm;
+  pendingNewTab = newTab;
+  contactDialog.showModal();
+}
+
+contactDialogCancel.addEventListener("click", () => {
+  contactDialog.close();
+});
+
+contactDialogProceed.addEventListener("click", () => {
+  const href = pendingHref;
+  const fromForm = pendingFromForm;
+  const newTab = pendingNewTab;
+  pendingHref = null;
+  pendingFromForm = false;
+  pendingNewTab = false;
+  contactDialog.close();
+  if (fromForm) {
+    const feedback = document.getElementById("form-feedback");
+    feedback.textContent =
+      "Your email app is opening. If nothing happens, email adhikarisimon8000@gmail.com.";
+    feedback.classList.add("success");
+  }
+  if (!href) return;
+  if (newTab) window.open(href, "_blank", "noopener");
+  else window.location.href = href;
+});
+
+// Close when clicking the backdrop outside the dialog box
+contactDialog.addEventListener("click", (e) => {
+  const rect = contactDialog.getBoundingClientRect();
+  if (
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  ) {
+    contactDialog.close();
+  }
+});
+
+// Every mailto (contact) link asks first
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="mailto:"]');
+  if (!link) return;
+  e.preventDefault();
+  const address = link.getAttribute("href").slice("mailto:".length).split("?")[0];
+  askBeforeContact(
+    `Your email app will open, addressed to ${address}.`,
+    link.href
+  );
+});
+
+// Social buttons ask first too: notify the site + new tab before opening
+document.querySelectorAll('.rail-socials a[target="_blank"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const url = new URL(link.href);
+    const platform =
+      {
+        "github.com": "GitHub",
+        "www.linkedin.com": "LinkedIn",
+        "www.instagram.com": "Instagram",
+        "www.facebook.com": "Facebook",
+      }[url.hostname] || url.hostname;
+    askBeforeContact(
+      `This opens ${platform} in a new tab.`,
+      link.href,
+      false,
+      true
+    );
+  });
+});
+
+// Contact Form Validation
+const contactForm = document.getElementById("contact-form");
+const feedbackElement = document.getElementById("form-feedback");
+
+function setFieldError(field, message) {
+  const errorEl = document.getElementById(`${field.id}-error`);
+  field.setAttribute("aria-invalid", "true");
+  errorEl.textContent = message;
+  errorEl.hidden = false;
+}
+
+function clearFieldError(field) {
+  const errorEl = document.getElementById(`${field.id}-error`);
+  field.removeAttribute("aria-invalid");
+  errorEl.textContent = "";
+  errorEl.hidden = true;
+}
+
+contactForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const fields = {
+    name: contactForm.name,
+    email: contactForm.email,
+    message: contactForm.message,
+  };
+  Object.values(fields).forEach(clearFieldError);
+  feedbackElement.className = "form-feedback";
+  feedbackElement.textContent = "";
+
+  let firstInvalid = null;
+  if (!fields.name.value.trim()) {
+    setFieldError(fields.name, "Enter your name.");
+    firstInvalid ??= fields.name;
+  }
+  if (!fields.email.value.trim()) {
+    setFieldError(fields.email, "Enter your email address.");
+    firstInvalid ??= fields.email;
+  } else if (!isValidEmail(fields.email.value.trim())) {
+    setFieldError(
+      fields.email,
+      "Enter a valid email address, like you@example.com."
+    );
+    firstInvalid ??= fields.email;
+  }
+  if (!fields.message.value.trim()) {
+    setFieldError(fields.message, "Write a message.");
+    firstInvalid ??= fields.message;
+  }
+
+  if (firstInvalid) {
+    feedbackElement.textContent =
+      "Fix the highlighted fields, then try again.";
+    feedbackElement.classList.add("error");
+    firstInvalid.focus();
+    return;
+  }
+
+  // Static site: no backend, so hand the composed message to the visitor's mail client.
+  // Values stay in the form in case no mail app opens.
+  const name = fields.name.value.trim();
+  const email = fields.email.value.trim();
+  const message = fields.message.value.trim();
+  const subject = encodeURIComponent(`Portfolio message from ${name}`);
+  const body = encodeURIComponent(`${message}\n\n— ${name} <${email}>`);
+  askBeforeContact(
+    "Your email app will open with your message, addressed to adhikarisimon8000@gmail.com.",
+    `mailto:adhikarisimon8000@gmail.com?subject=${subject}&body=${body}`,
+    true
+  );
+});
+
+function isValidEmail(email) {
+  // Regex from: https://colinhacks.com/essays/reasonable-email-regex
+  return /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_'+\-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i.test(
+    email
+  );
+}
+
+// Scroll reveal: sections fade/slide in once (skipped for reduced motion / no IO)
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("inview");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+  );
+  document.querySelectorAll(".section").forEach((el, i) => {
+    // Elements already near the viewport stay visible immediately (no hidden flash)
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    el.classList.add("will-reveal");
+    el.style.transitionDelay = `${(i % 3) * 70}ms`;
+    revealObserver.observe(el);
+  });
+}
+
+// Footer year
+document.getElementById("footer-year").textContent = new Date().getFullYear();
