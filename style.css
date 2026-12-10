@@ -279,6 +279,8 @@ main > * {
 }
 
 .section-heading {
+  --tab-r: var(--radius-card);
+  --tab-r2: var(--radius);
   position: relative;
   display: inline-block;
   font-size: var(--fs-caption);
@@ -289,30 +291,54 @@ main > * {
 }
 
 /* Folder tab: heading sits in the raised tab at top-left; the card's top edge
-   drops at the step and continues across at heading mid-height.
-   ::before height must match .section padding-top plus half the heading line-height.
-   ::after paints the page background over the card's top-right strip so the
-   outline itself steps down; its bottom border is the lowered top edge. */
-.section-heading::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: calc(100% + 4rem);
-  bottom: 50%;
-  width: 1px;
-  height: calc(clamp(1.75rem, 4vw, 2.5rem) + 0.575em);
-  background: var(--border-color);
-}
-
+   drops at the step and continues across at heading mid-height, with rounded
+   (Apple-style) corners. One layered strip paints the page background over the
+   card's top-right so the outline steps down, and draws step, lowered edge and
+   the three corner arcs. Heights must match .section padding-top plus half the
+   heading line-height. */
 .section-heading::after {
   content: "";
   position: absolute;
-  left: calc(100% + 4rem);
-  bottom: 50%;
+  left: calc(100% + 4rem - var(--tab-r));
+  top: calc(-1px - clamp(1.75rem, 4vw, 2.5rem));
+  width: calc(100cqw - 100% - 4rem + var(--tab-r) + clamp(1.25rem, 3vw, 1.75rem) + 1px);
   height: calc(clamp(1.75rem, 4vw, 2.5rem) + 0.575em + 1px);
-  width: calc(100cqw - 100% - 4rem + clamp(1.25rem, 3vw, 1.75rem) + 1px);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--border-color);
+  background:
+    radial-gradient(circle var(--tab-r) at bottom left,
+      transparent calc(var(--tab-r) - 1px),
+      var(--border-color) calc(var(--tab-r) - 1px) var(--tab-r),
+      var(--color-surface) var(--tab-r)),
+    radial-gradient(circle var(--tab-r2) at top right,
+      transparent calc(var(--tab-r2) - 1px),
+      var(--border-color) calc(var(--tab-r2) - 1px) var(--tab-r2),
+      transparent var(--tab-r2)),
+    radial-gradient(circle var(--tab-r2) at top right,
+      var(--color-neutral) var(--tab-r2),
+      transparent var(--tab-r2)),
+    radial-gradient(circle var(--tab-r) at top left,
+      transparent calc(var(--tab-r) - 1px),
+      var(--border-color) calc(var(--tab-r) - 1px) var(--tab-r),
+      var(--color-surface) var(--tab-r)),
+    linear-gradient(var(--border-color), var(--border-color)),
+    linear-gradient(var(--border-color), var(--border-color)),
+    linear-gradient(var(--color-surface), var(--color-surface));
+  background-repeat: no-repeat;
+  background-size:
+    var(--tab-r) var(--tab-r),
+    var(--tab-r2) var(--tab-r2),
+    var(--tab-r2) var(--tab-r2),
+    var(--tab-r) var(--tab-r),
+    1px calc(100% - var(--tab-r) - var(--tab-r2)),
+    calc(100% - var(--tab-r) - var(--tab-r2) - var(--tab-r) - 1px) 1px,
+    calc(100% - var(--tab-r)) 100%;
+  background-position:
+    0 0,
+    var(--tab-r) 100%,
+    var(--tab-r) 100%,
+    100% 100%,
+    var(--tab-r) var(--tab-r),
+    calc(100% - var(--tab-r) - 1px) 100%,
+    var(--tab-r) 0;
 }
 
 /* Layout: sticky rail (desktop) / top bar (mobile) + scrolling content */
