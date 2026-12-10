@@ -222,38 +222,106 @@ code {
   font-size: 0.95rem;
   cursor: pointer;
   border: 0;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   text-decoration: none;
   border-radius: var(--radius);
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-weight: 600;
 }
 
-.btn:hover {
-  text-decoration: none;
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
+/* Primary Button Base */
 .btn-primary {
+  position: relative;
   background-color: var(--color-primary-400);
   color: var(--color-primary-foreground);
+  border: 1px solid var(--color-primary-400);
   box-shadow: var(--shadow-sm);
+  overflow: hidden; /* Crucial: Clips the diagonal shine inside the button */
+  transition: transform 0.2s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.btn-primary:hover,
+/* EFFECT 1: The Diagonal Shine */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    oklch(from var(--color-primary-foreground) l c h / 0.25),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* EFFECT 3: The Glow Border */
+.btn-primary:hover {
+  color: var(--color-primary-foreground);
+  text-decoration: none;
+  transform: translateY(-2px);
+  background-color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  
+  /* Combines an intense tight ring with a wide, soft outer glow */
+  box-shadow: 
+    0 0 16px 2px oklch(from var(--color-primary-400) l c h / 0.5), 
+    0 0 4px 1px var(--color-primary-400),
+    var(--shadow-md);
+}
+
+/* Trigger the shine movement on hover */
+.btn-primary:hover::after {
+  left: 150%;
+}
+
 .btn-primary:active {
   color: var(--color-primary-foreground);
-  background-color: var(--color-primary-500);
-  box-shadow: var(--shadow-md);
+  transform: translateY(0) scale(0.98);
+  box-shadow: 
+    0 0 8px 1px oklch(from var(--color-primary-400) l c h / 0.4), 
+    var(--shadow-sm);
 }
 
 .btn-lg {
   padding: 0.7rem 1.35rem;
   font-size: 1rem;
+}
+
+/* Secondary "Ghost" Button (Applied to "Contact Me") */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  touch-action: manipulation;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--color-neutral-foreground);
+  transition: all 0.3s ease;
+}
+
+.btn-text:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  border-color: var(--color-primary-400);
+  background-color: var(--color-surface);
+  color: var(--color-primary-400);
+  /* A slightly subtler glow for the secondary button */
+  box-shadow: 
+    0 0 12px 1px oklch(from var(--color-primary-400) l c h / 0.2),
+    var(--shadow-sm);
+}
+
+.btn-text:active {
+  transform: translateY(0) scale(0.98);
 }
 
 main {
@@ -706,16 +774,6 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   gap: 0.5rem 1.5rem;
   margin-top: 1.75rem;
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
-}
-
-.btn-text {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0.5rem 0.25rem;
-  font-weight: 600;
-  touch-action: manipulation;
 }
 
 /* About: info rows, timeline rows, skills lists */
