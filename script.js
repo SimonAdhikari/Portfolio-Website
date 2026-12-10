@@ -258,9 +258,9 @@ contactForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const fields = {
-    name: contactForm.name,
-    email: contactForm.email,
-    message: contactForm.message,
+    name: contactForm.elements.namedItem("name"),
+    email: contactForm.elements.namedItem("email"),
+    message: contactForm.elements.namedItem("message"),
   };
   Object.values(fields).forEach(clearFieldError);
   feedbackElement.className = "form-feedback";
@@ -309,10 +309,11 @@ contactForm.addEventListener("submit", (e) => {
 });
 
 function isValidEmail(email) {
-  // Regex from: https://colinhacks.com/essays/reasonable-email-regex
-  return /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_'+\-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i.test(
-    email
-  );
+  // Browser-native parsing (spec-compliant, accepts quoted local parts)
+  const input = document.createElement("input");
+  input.type = "email";
+  input.value = email;
+  return input.validity.valid;
 }
 
 // Scroll reveal: sections fade/slide in once (skipped for reduced motion / no IO)
