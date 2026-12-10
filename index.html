@@ -377,13 +377,13 @@
               <div class="contact-grid">
                 <div class="form-group">
                   <label for="name">Name <span aria-hidden="true">*</span></label>
-                  <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+                  <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required minlength="2" maxlength="100">
                   <p class="field-error" id="name-error" hidden></p>
                 </div>
 
                 <div class="form-group">
                   <label for="email">Email <span aria-hidden="true">*</span></label>
-                  <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" aria-describedby="email-error" placeholder="you@example.com" required>
+                  <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" aria-describedby="email-error" placeholder="you@example.com" required maxlength="254">
                   <p class="field-error" id="email-error" hidden></p>
                 </div>
               </div>
@@ -396,6 +396,8 @@
                   rows="5"
                   aria-describedby="message-error"
                   required
+                  minlength="10"
+                  maxlength="2000"
                 ></textarea>
                 <p class="field-error" id="message-error" hidden></p>
               </div>

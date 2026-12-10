@@ -271,36 +271,68 @@ function clearFieldError(field) {
   errorEl.hidden = true;
 }
 
+const fields = {
+  name: contactForm.elements.namedItem("name"),
+  email: contactForm.elements.namedItem("email"),
+  message: contactForm.elements.namedItem("message"),
+};
+
+const errorMessages = {
+  name: {
+    valueMissing: "Enter your name.",
+    tooShort: "Enter your full name.",
+    tooLong: "Keep your name under 100 characters.",
+  },
+  email: {
+    valueMissing: "Enter your email address.",
+    typeMismatch: "Enter a valid email address, like you@example.com.",
+    tooLong: "That email address is too long.",
+  },
+  message: {
+    valueMissing: "Write a message.",
+    tooShort: "Write a little more (at least 10 characters).",
+    tooLong: "Keep your message under 2000 characters.",
+  },
+};
+
+// Browser-native constraint validation, with whitespace-only treated as empty
+function validateField(field) {
+  const messages = errorMessages[field.name];
+  if (!field.value.trim()) return messages.valueMissing;
+  if (field.validity.typeMismatch) return messages.typeMismatch;
+  if (field.validity.tooShort) return messages.tooShort;
+  if (field.validity.tooLong) return messages.tooLong;
+  return "";
+}
+
+function showFieldError(field) {
+  const message = validateField(field);
+  if (message) setFieldError(field, message);
+  else clearFieldError(field);
+  return !message;
+}
+
+Object.values(fields).forEach((field) => {
+  field.addEventListener("blur", () => {
+    if (field.value.trim() || field.getAttribute("aria-invalid") === "true") {
+      showFieldError(field);
+    }
+  });
+  field.addEventListener("input", () => {
+    if (field.getAttribute("aria-invalid") === "true") showFieldError(field);
+  });
+});
+
 contactForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const fields = {
-    name: contactForm.elements.namedItem("name"),
-    email: contactForm.elements.namedItem("email"),
-    message: contactForm.elements.namedItem("message"),
-  };
   Object.values(fields).forEach(clearFieldError);
   feedbackElement.className = "form-feedback";
   feedbackElement.textContent = "";
 
   let firstInvalid = null;
-  if (!fields.name.value.trim()) {
-    setFieldError(fields.name, "Enter your name.");
-    firstInvalid ??= fields.name;
-  }
-  if (!fields.email.value.trim()) {
-    setFieldError(fields.email, "Enter your email address.");
-    firstInvalid ??= fields.email;
-  } else if (!isValidEmail(fields.email.value.trim())) {
-    setFieldError(
-      fields.email,
-      "Enter a valid email address, like you@example.com."
-    );
-    firstInvalid ??= fields.email;
-  }
-  if (!fields.message.value.trim()) {
-    setFieldError(fields.message, "Write a message.");
-    firstInvalid ??= fields.message;
+  for (const field of Object.values(fields)) {
+    if (!showFieldError(field)) firstInvalid ??= field;
   }
 
   if (firstInvalid) {
@@ -324,14 +356,6 @@ contactForm.addEventListener("submit", (e) => {
     true
   );
 });
-
-function isValidEmail(email) {
-  // Browser-native parsing (spec-compliant, accepts quoted local parts)
-  const input = document.createElement("input");
-  input.type = "email";
-  input.value = email;
-  return input.validity.valid;
-}
 
 // Scroll reveal: sections fade/slide in once (skipped for reduced motion / no IO)
 if (
