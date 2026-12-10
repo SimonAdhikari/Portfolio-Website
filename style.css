@@ -660,14 +660,6 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
-.hero-meta {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-muted-color);
-  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
