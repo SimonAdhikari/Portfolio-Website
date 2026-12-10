@@ -259,15 +259,15 @@ code {
   transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* EFFECT 3: The Glow Border */
+/* EFFECT 3 + ZOOM: The Glow Border & Zoom */
 .btn-primary:hover {
   color: var(--color-primary-foreground);
   text-decoration: none;
-  transform: translateY(-2px);
+  /* Zooms the button up by 5% */
+  transform: scale(1.05);
   background-color: var(--color-primary-500);
   border-color: var(--color-primary-500);
   
-  /* Combines an intense tight ring with a wide, soft outer glow */
   box-shadow: 
     0 0 16px 2px oklch(from var(--color-primary-400) l c h / 0.5), 
     0 0 4px 1px var(--color-primary-400),
@@ -279,9 +279,10 @@ code {
   left: 150%;
 }
 
+/* Shrink the button slightly when actively clicked */
 .btn-primary:active {
   color: var(--color-primary-foreground);
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.96);
   box-shadow: 
     0 0 8px 1px oklch(from var(--color-primary-400) l c h / 0.4), 
     var(--shadow-sm);
@@ -305,23 +306,23 @@ code {
   border-radius: var(--radius);
   background-color: transparent;
   color: var(--color-neutral-foreground);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); /* Smoother bounce transition */
 }
 
 .btn-text:hover {
   text-decoration: none;
-  transform: translateY(-2px);
+  /* Zooms the secondary button by 5% */
+  transform: scale(1.05);
   border-color: var(--color-primary-400);
   background-color: var(--color-surface);
   color: var(--color-primary-400);
-  /* A slightly subtler glow for the secondary button */
   box-shadow: 
     0 0 12px 1px oklch(from var(--color-primary-400) l c h / 0.2),
     var(--shadow-sm);
 }
 
 .btn-text:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.96);
 }
 
 main {
