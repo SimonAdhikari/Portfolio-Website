@@ -201,7 +201,7 @@ a:active {
 }
 
 /* 1. CORRECTED SCROLL MARGIN */
-/* Accounts for the mobile nav bar height + the dynamic height of the folder tab */
+/* Accounts for the mobile nav bar + the dynamic height of the folder tab */
 section {
   scroll-margin-top: calc(var(--fs-caption) + 5.5rem);
 }
@@ -270,7 +270,7 @@ main > * {
   min-width: 0;
 }
 
-/* Redefine the section to have a flush top-left corner */
+/* 2. FLUID SECTION SPACING */
 .section {
   position: relative;
   background: var(--color-neutral);
@@ -282,60 +282,63 @@ main > * {
   margin-top: calc(var(--fs-caption) + 2rem);
 }
 
-/* Pull the heading out of the box and style it as the tab */
+/* 3. RESPONSIVE TAB WITH SMOOTH THEME BORDERS */
 .section-heading {
   position: absolute;
-  bottom: calc(100% + 1px);
+  /* Drops 1px over the section to seamlessly hide the section's top border */
+  bottom: calc(100% - 1px);
   left: -1px;
   margin: 0;
 
-  /* Fluid padding: shrinks slightly on small screens to save space */
-  padding: clamp(0.65rem, 2vw, 0.85rem) clamp(1.25rem, 4vw, 1.75rem) clamp(0.5rem, 2vw, 0.65rem) clamp(1rem, 3vw, 1.5rem);
-
-  /* Guarantee space for the curve so it never bleeds off screen */
+  padding: clamp(0.65rem, 2vw, 0.85rem) clamp(1.25rem, 4vw, 1.75rem) clamp(0.65rem, 2vw, 0.85rem) clamp(1rem, 3vw, 1.5rem);
   max-width: calc(100% - 1.5rem);
 
-  /* Force long unbreakable text to wrap cleanly inside the tab */
   overflow-wrap: break-word;
   hyphens: auto;
 
-  background: var(--color-neutral);
+  /* Background and borders will fade smoothly during theme switch */
+  background-color: var(--color-neutral);
   border: 1px solid var(--border-color);
-  border-bottom: none;
+
+  /* Paints over the section's top border dynamically */
+  border-bottom: 1px solid var(--color-neutral);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   font-size: var(--fs-caption);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  z-index: 2;
 }
 
-/* 4. SEAMLESS MASK & ANTI-ALIASED CURVE (Kept from previous fix) */
-.section-heading::before {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--color-neutral);
-  z-index: 1;
-}
-
+/* 4. THE CURVE - LAYERED MASKS FOR ANIMATABLE COLORS */
+.section-heading::before,
 .section-heading::after {
   content: "";
   position: absolute;
+  /* Align precisely with the tab's right border */
   left: 100%;
   bottom: -1px;
   width: calc(1.25rem + 1px);
   height: calc(1.25rem + 1px);
-  background: radial-gradient(
-    circle at 100% 0,
-    transparent calc(1.25rem - 0.5px),
-    var(--border-color) calc(1.25rem),
-    var(--border-color) calc(1.25rem + 1px),
-    var(--color-neutral) calc(1.25rem + 1.5px)
-  );
+  pointer-events: none;
+}
+
+/* Border Layer (Behind) */
+.section-heading::before {
+  background-color: var(--border-color);
+  /* Traces the outer edge of the curve */
+  -webkit-mask-image: radial-gradient(circle at 100% 0, transparent calc(1.25rem - 0.5px), black calc(1.25rem + 0.5px));
+  mask-image: radial-gradient(circle at 100% 0, transparent calc(1.25rem - 0.5px), black calc(1.25rem + 0.5px));
   z-index: 1;
+}
+
+/* Fill Layer (Front) */
+.section-heading::after {
+  background-color: var(--color-neutral);
+  /* Transparent cutout is exactly 1px larger, revealing the border layer behind it to create a 1px stroke */
+  -webkit-mask-image: radial-gradient(circle at 100% 0, transparent calc(1.25rem + 1px - 0.5px), black calc(1.25rem + 1px + 0.5px));
+  mask-image: radial-gradient(circle at 100% 0, transparent calc(1.25rem + 1px - 0.5px), black calc(1.25rem + 1px + 0.5px));
+  z-index: 2;
 }
 
 /* Layout: sticky rail (desktop) / top bar (mobile) + scrolling content */
