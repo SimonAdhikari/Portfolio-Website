@@ -787,6 +787,16 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   margin-bottom: 0.2rem;
 }
 
+.timeline-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.timeline-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .timeline-subtitle {
   color: var(--text-muted-color);
   font-size: 0.95rem;
