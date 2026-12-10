@@ -236,6 +236,23 @@ document.querySelectorAll('.rail-socials a[target="_blank"]').forEach((link) => 
   });
 });
 
+// Every other external link (opens in a new tab) asks first too, naming its destination
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[target="_blank"]');
+  if (!link || link.closest(".rail-socials")) return;
+  e.preventDefault();
+  const url = new URL(link.href);
+  const label = (link.getAttribute("aria-label") || link.innerText || "")
+    .replace(/\s*\(opens in new tab\)\.?$/i, "")
+    .trim();
+  askBeforeContact(
+    `This opens ${label} in a new tab (${url.hostname}).`,
+    link.href,
+    false,
+    true
+  );
+});
+
 // Contact Form Validation
 const contactForm = document.getElementById("contact-form");
 const feedbackElement = document.getElementById("form-feedback");
