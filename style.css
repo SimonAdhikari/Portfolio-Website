@@ -301,30 +301,32 @@ main > * {
 .section-heading::before {
   content: "";
   position: absolute;
-  bottom: -2px; /* Drop down to overlap the section's top border */
+  bottom: -1px; /* Drop down to exactly overlap the section's top border */
   left: 0;
-  right: -1.25rem; /* Also cover the border segment under the curve */
-  height: 2px;
+  right: 0;
+  height: 2px; /* 2px height ensures it seals any sub-pixel cracks perfectly */
   background: var(--color-neutral);
   z-index: 1;
 }
 
-/* 2. Create the smooth bridging curve on the right. Page-colored outside the
-   arc so no card-colored patch shows above the card. */
+/* 2. Create the smooth bridging curve on the right without jagged artifacts */
 .section-heading::after {
   content: "";
   position: absolute;
-  right: -1.25rem; /* Push outside the right edge */
-  bottom: -1px; /* Align flush with the section border */
-  width: 1.25rem;
-  height: 1.25rem;
-  /* Use a precise radial cutout to draw the inverted corner */
+  left: 100%; /* Sits exactly on the tab's right border */
+  bottom: -1px; /* Drops down exactly over the card's top border */
+
+  /* Extend the box size by 1px to seamlessly overlap both straight borders */
+  width: calc(1.25rem + 1px);
+  height: calc(1.25rem + 1px);
+
+  /* Use soft-stops (0.5px) to eliminate the jagged edge you circled */
   background: radial-gradient(
     circle at 100% 0,
-    transparent calc(1.25rem - 1px),
-    var(--border-color) calc(1.25rem - 1px),
-    var(--border-color) 1.25rem,
-    var(--color-surface) 1.25rem
+    transparent calc(1.25rem - 0.5px),
+    var(--border-color) calc(1.25rem),
+    var(--border-color) calc(1.25rem + 1px),
+    var(--color-neutral) calc(1.25rem + 1.5px)
   );
   z-index: 1;
 }
