@@ -330,7 +330,7 @@ main > * {
 }
 
 .rail-avatar {
-  width: 4.5rem;
+  width: 7.5rem;
   height: auto;
   aspect-ratio: 1;
   flex: none;
@@ -581,8 +581,8 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   }
 
   .rail-avatar {
-    width: 11rem;
-    height: 11rem;
+    width: 13rem;
+    height: 13rem;
   }
 
   .rail-nav {
