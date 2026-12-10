@@ -81,9 +81,11 @@ smallNavQuery.addEventListener("change", () => {
 });
 syncMobileNav();
 
-// Auto-hide fixed header buttons (theme, portrait menu) scrolling down; show scrolling up
+// Auto-hide fixed header buttons and manage Back-to-Top
 let lastScrollY = window.scrollY;
 let headerTicking = false;
+const backToTop = document.getElementById("back-to-top");
+
 function syncHeaderVisibility() {
   const y = window.scrollY;
   if (y < 10 || y < lastScrollY - 5) {
@@ -95,6 +97,12 @@ function syncHeaderVisibility() {
       syncMobileNav();
     }
   }
+
+  // Back to Top button logic (show after scrolling down 300px)
+  if (backToTop) {
+    backToTop.classList.toggle("is-visible", y > 300);
+  }
+
   lastScrollY = y;
   headerTicking = false;
 }
@@ -108,6 +116,20 @@ window.addEventListener(
   },
   { passive: true }
 );
+syncHeaderVisibility();
+
+// Back to top click behavior
+if (backToTop) {
+  backToTop.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion.matches ? "auto" : "smooth",
+    });
+  });
+}
 // Keyboard focus must never land on invisible buttons
 document.addEventListener("focusin", (e) => {
   if (
