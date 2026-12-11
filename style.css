@@ -79,7 +79,8 @@ html.theme-switching *::after {
 
 .skip-link {
   position: fixed;
-  top: -4rem;
+  top: 1rem;
+  transform: translateY(-5rem);
   inset-inline-start: 1rem;
   z-index: 1000;
   display: inline-flex;
@@ -90,11 +91,11 @@ html.theme-switching *::after {
   background: var(--color-primary-400);
   color: var(--color-primary-foreground);
   font-weight: 600;
-  transition: top 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .skip-link:focus {
-  top: 1rem;
+  transform: none;
   color: var(--color-primary-foreground);
 }
 
@@ -258,7 +259,7 @@ code {
   content: "";
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 50%;
   height: 100%;
   background: linear-gradient(
@@ -267,8 +268,8 @@ code {
     oklch(from var(--color-primary-foreground) l c h / 0.25),
     transparent
   );
-  transform: skewX(-20deg);
-  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-200%) skewX(-20deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* EFFECT 3 + ZOOM: The Glow Border & Zoom */
@@ -288,7 +289,7 @@ code {
 
 /* Trigger the shine movement on hover */
 .btn-primary:hover::after {
-  left: 150%;
+  transform: translateX(300%) skewX(-20deg);
 }
 
 /* Shrink the button slightly when actively clicked */
@@ -318,7 +319,7 @@ code {
   border-radius: var(--radius);
   background-color: transparent;
   color: var(--color-neutral-foreground);
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); /* Smoother bounce transition */
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1); /* Smoother bounce transition */
 }
 
 .btn-text:hover {
