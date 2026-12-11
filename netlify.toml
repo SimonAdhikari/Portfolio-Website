@@ -1,0 +1,5 @@
+# Static site: HTML is fully prerendered and served as-is by the Netlify CDN.
+# No build step and no client-side rendering of content.
+[build]
+  publish = "."
+  command = ""

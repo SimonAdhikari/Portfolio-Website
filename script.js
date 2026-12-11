@@ -233,7 +233,11 @@ const videoDialogClose = document.getElementById("video-dialog-close");
 document.querySelectorAll("[data-video-id]").forEach((link) => {
   link.addEventListener("click", (e) => {
     e.preventDefault();
-    videoFrame.src = `https://www.youtube.com/embed/${link.dataset.videoId}?autoplay=1&rel=0`;
+    const id = link.dataset.videoId;
+    if (videoFrame.dataset.warmId !== id) {
+      videoFrame.dataset.warmId = id;
+      videoFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+    }
     videoDialog.showModal();
   });
 });
@@ -245,6 +249,42 @@ videoDialogClose.addEventListener("click", () => {
 // Stop playback when the dialog closes (button, Esc, or backdrop)
 videoDialog.addEventListener("close", () => {
   videoFrame.src = "about:blank";
+  delete videoFrame.dataset.warmId;
+});
+
+// Hover/focus preconnect: prerender-style warming for link destinations
+const prefetchedOrigins = new Set();
+
+function preconnectOrigin(href) {
+  try {
+    const { origin } = new URL(href);
+    if (origin === location.origin || prefetchedOrigins.has(origin)) return;
+    prefetchedOrigins.add(origin);
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = origin;
+    document.head.appendChild(link);
+  } catch {}
+}
+
+function warmLink(e) {
+  const link = e.target.closest("a[href]");
+  if (link) preconnectOrigin(link.href);
+}
+
+document.addEventListener("mouseover", warmLink, { passive: true });
+document.addEventListener("focusin", warmLink);
+
+// Warm the embedded player on Preview hover/focus so clicks open instantly
+document.querySelectorAll("[data-video-id]").forEach((link) => {
+  const warm = () => {
+    const id = link.dataset.videoId;
+    if (videoFrame.dataset.warmId === id) return;
+    videoFrame.dataset.warmId = id;
+    videoFrame.src = `https://www.youtube.com/embed/${id}`;
+  };
+  link.addEventListener("mouseenter", warm);
+  link.addEventListener("focus", warm);
 });
 
 // Close when clicking the backdrop outside the dialog box
