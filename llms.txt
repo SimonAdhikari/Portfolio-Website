@@ -1,0 +1,21 @@
+# Simon Adhikari
+
+> Simon Adhikari is a Cyber Security & Network Technology student based in Kathmandu, Nepal. He studies for a Bachelor of Computer Science Cyber Security & Network Technology (Hons) at Lincoln International College. He is also a certified barista (trained at The Sip Shot, Birtamod) working at S.S CAFE & VIEW POINT since 2026.
+
+## Site sections
+
+- [About](https://simonadhikari.com.np/#about): who he is, location, hobbies, and interests
+- [Education](https://simonadhikari.com.np/#education): Lincoln International College; Higher Secondary (+2) Management at St. Lawrence College
+- [Certifications](https://simonadhikari.com.np/#certifications): Certified Barista, The Sip Shot, Birtamod
+- [Experience](https://simonadhikari.com.np/#experience): Certified Barista at S.S CAFE & VIEW POINT, 2026 to present
+- [Skills](https://simonadhikari.com.np/#skills): Python, Java, C++, HTML, CSS, JavaScript, Wireshark, Nmap, Kali Linux, Git, GitHub, VMware Workstation Pro, Oracle VirtualBox
+- [Projects](https://simonadhikari.com.np/#projects): Port Scanner (Python), Student Management System (Python OOP), Bussid Bus Mod (Blender 3D modeling), Calculator App, To-Do List App, Number Guessing Game (C++), Grade Calculator (Java)
+- [FAQ](https://simonadhikari.com.np/#faq): who he is, what he studies, barista certification, contact details
+- [Contact](https://simonadhikari.com.np/#contact): adhikarisimon8000@gmail.com
+
+## Profiles
+
+- GitHub: https://github.com/simonadhikari
+- LinkedIn: https://www.linkedin.com/in/simon-adhikari-8103a2275/
+- Instagram: https://www.instagram.com/simonadhikari718/
+- Facebook: https://www.facebook.com/simon.adhikari.157838
