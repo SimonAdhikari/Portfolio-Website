@@ -1262,6 +1262,40 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   margin-top: 1.5rem;
 }
 
+/* Embedded video dialog (project previews) */
+
+.video-dialog {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background: var(--color-neutral);
+  color: var(--color-neutral-foreground);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem;
+  width: min(56rem, calc(100vw - 2rem));
+}
+
+.video-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.55);
+}
+
+.video-dialog[open] {
+  animation: dialog-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.video-dialog-close {
+  display: block;
+  margin-left: auto;
+}
+
+.video-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin-top: 0.75rem;
+  background: #000;
+}
+
 /* Footer */
 
 .footer {

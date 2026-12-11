@@ -225,6 +225,41 @@ contactDialog.addEventListener("click", (e) => {
   }
 });
 
+// Embedded video previews: open YouTube embed in a dialog instead of a new tab
+const videoDialog = document.getElementById("video-dialog");
+const videoFrame = document.getElementById("video-frame");
+const videoDialogClose = document.getElementById("video-dialog-close");
+
+document.querySelectorAll("[data-video-id]").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    videoFrame.src = `https://www.youtube.com/embed/${link.dataset.videoId}?autoplay=1&rel=0`;
+    videoDialog.showModal();
+  });
+});
+
+videoDialogClose.addEventListener("click", () => {
+  videoDialog.close();
+});
+
+// Stop playback when the dialog closes (button, Esc, or backdrop)
+videoDialog.addEventListener("close", () => {
+  videoFrame.src = "about:blank";
+});
+
+// Close when clicking the backdrop outside the dialog box
+videoDialog.addEventListener("click", (e) => {
+  const rect = videoDialog.getBoundingClientRect();
+  if (
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  ) {
+    videoDialog.close();
+  }
+});
+
 // Every mailto (contact) link asks first
 document.addEventListener("click", (e) => {
   const link = e.target.closest('a[href^="mailto:"]');
@@ -259,9 +294,10 @@ document.querySelectorAll('.rail-socials a[target="_blank"]').forEach((link) => 
 });
 
 // Every other external link (opens in a new tab) asks first too, naming its destination
+// Exception: embedded video previews ([data-video-id]) open the video dialog instead
 document.addEventListener("click", (e) => {
   const link = e.target.closest('a[target="_blank"]');
-  if (!link || link.closest(".rail-socials")) return;
+  if (!link || link.closest(".rail-socials") || link.hasAttribute("data-video-id")) return;
   e.preventDefault();
   const url = new URL(link.href);
   const label = (link.getAttribute("aria-label") || link.innerText || "")

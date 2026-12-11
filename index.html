@@ -437,10 +437,10 @@
                   </div>
                 </div>
                 <div class="project-links">
-                  <a href="https://youtu.be/CCpBaecAj1E" target="_blank" rel="noopener" aria-label="Bussid bus mod preview video 1 on YouTube (opens in new tab)">
+                  <a href="https://youtu.be/CCpBaecAj1E" target="_blank" rel="noopener" data-video-id="CCpBaecAj1E" aria-label="Play Bussid bus mod preview video 1 (embedded YouTube player)">
                     <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right-long"></use></svg> Preview 1
                   </a>
-                  <a href="https://youtu.be/wngYiidOFGY" target="_blank" rel="noopener" aria-label="Bussid bus mod preview video 2 on YouTube (opens in new tab)">
+                  <a href="https://youtu.be/wngYiidOFGY" target="_blank" rel="noopener" data-video-id="wngYiidOFGY" aria-label="Play Bussid bus mod preview video 2 (embedded YouTube player)">
                     <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right-long"></use></svg> Preview 2
                   </a>
                 </div>
@@ -511,6 +511,11 @@
         <button type="button" class="btn" id="contact-dialog-cancel" autofocus>Cancel</button>
         <button type="button" class="btn btn-primary" id="contact-dialog-proceed">Continue</button>
       </div>
+    </dialog>
+
+    <dialog class="video-dialog" id="video-dialog" aria-label="Bussid bus mod preview video">
+      <button type="button" class="btn video-dialog-close" id="video-dialog-close" autofocus>Close</button>
+      <iframe class="video-frame" id="video-frame" title="Bussid bus mod preview video" src="about:blank" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </dialog>
 
     <!-- Back to top button -->
