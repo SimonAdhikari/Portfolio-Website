@@ -396,13 +396,20 @@ const errorMessages = {
   },
 };
 
-// Browser-native constraint validation, with whitespace-only treated as empty
+// Validate the trimmed value, so padding a short value with spaces cannot pass minlength
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+
 function validateField(field) {
   const messages = errorMessages[field.name];
-  if (!field.value.trim()) return messages.valueMissing;
-  if (field.validity.typeMismatch) return messages.typeMismatch;
-  if (field.validity.tooShort) return messages.tooShort;
-  if (field.validity.tooLong) return messages.tooLong;
+  const value = field.value.trim();
+  if (!value) return messages.valueMissing;
+  if (field.type === "email" && !EMAIL_PATTERN.test(value))
+    return messages.typeMismatch;
+  if (field.minLength > 0 && value.length < field.minLength)
+    return messages.tooShort;
+  if (field.maxLength > 0 && value.length > field.maxLength)
+    return messages.tooLong;
   return "";
 }
 
@@ -412,6 +419,17 @@ function showFieldError(field) {
   else clearFieldError(field);
   return !message;
 }
+
+// Grow/shrink the message box to fit its text (width stays fixed; drag-resize is off)
+function autoGrowMessage() {
+  const message = fields.message;
+  message.style.height = "auto";
+  message.style.height = `${message.scrollHeight}px`;
+}
+
+fields.message.addEventListener("input", autoGrowMessage);
+window.addEventListener("resize", autoGrowMessage);
+autoGrowMessage();
 
 Object.values(fields).forEach((field) => {
   field.addEventListener("blur", () => {

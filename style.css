@@ -1246,6 +1246,7 @@ aside:has(.rail-nav-toggle:not([hidden])) .rail-nav {
 .contact-grid {
   display: grid;
   gap: 1.5rem;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
@@ -1267,6 +1268,7 @@ aside:has(.rail-nav-toggle:not([hidden])) .rail-nav {
 .form-group input,
 .form-group textarea {
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   font-size: 1rem;
   padding: 0.6rem 0.85rem;
@@ -1278,8 +1280,14 @@ aside:has(.rail-nav-toggle:not([hidden])) .rail-nav {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
+.form-group textarea {
+  resize: none;
+  overflow-y: hidden;
+}
+
 .form-group input:focus,
 .form-group textarea:focus {
+  outline: none;
   border-color: var(--color-primary-400);
   background-color: var(--color-neutral);
   box-shadow: 0 0 0 4px oklch(from var(--color-primary-400) l c h / 0.18);
