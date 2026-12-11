@@ -463,23 +463,35 @@ if (
   "IntersectionObserver" in window &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 ) {
+  // Sections already near the viewport at load stay visible immediately (no hidden flash).
+  // The observer supplies positions, so setup needs no layout read (no forced reflow).
+  let hasScrolled = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      hasScrolled = true;
+    },
+    { once: true, passive: true }
+  );
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("inview");
-          revealObserver.unobserve(entry.target);
+        if (!entry.isIntersecting) return;
+        revealObserver.unobserve(entry.target);
+        if (
+          !hasScrolled &&
+          entry.boundingClientRect.top < window.innerHeight * 0.9
+        ) {
+          entry.target.classList.remove("will-reveal");
+          return;
         }
+        entry.target.classList.add("inview");
       });
     },
     { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
   );
   const sections = [...document.querySelectorAll(".section")];
-  // Read all positions before writing classes, so layout is computed once
-  const tops = sections.map((el) => el.getBoundingClientRect().top);
   sections.forEach((el, i) => {
-    // Elements already near the viewport stay visible immediately (no hidden flash)
-    if (tops[i] < window.innerHeight * 0.9) return;
     el.classList.add("will-reveal");
     el.style.transitionDelay = `${(i % 3) * 70}ms`;
     revealObserver.observe(el);
