@@ -471,9 +471,12 @@ if (
     },
     { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
   );
-  document.querySelectorAll(".section").forEach((el, i) => {
+  const sections = [...document.querySelectorAll(".section")];
+  // Read all positions before writing classes, so layout is computed once
+  const tops = sections.map((el) => el.getBoundingClientRect().top);
+  sections.forEach((el, i) => {
     // Elements already near the viewport stay visible immediately (no hidden flash)
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    if (tops[i] < window.innerHeight * 0.9) return;
     el.classList.add("will-reveal");
     el.style.transitionDelay = `${(i % 3) * 70}ms`;
     revealObserver.observe(el);
