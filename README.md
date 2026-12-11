@@ -60,7 +60,7 @@ The repo root is the site root — any static host works, no build command neede
 
 Built by [Bisu Ghalan](https://bisu.com.np) for **Simon Adhikari**, including deployment.
 
-Icons: Font Awesome and Simple Icons, inlined as an SVG sprite. Font: Inter, loaded from Google Fonts.
+Icons: Font Awesome and Simple Icons, inlined as an SVG sprite. Font: Inter (variable, OFL), self-hosted subsets in `assets/fonts/`.
 
 ## Contact
 
