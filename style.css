@@ -1329,6 +1329,10 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   text-align: center;
 }
 
+.footer-credit {
+  margin-top: 0.35rem;
+}
+
 /* --- Back to Top Button --- */
 .back-to-top {
   position: fixed;
