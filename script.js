@@ -1,3 +1,6 @@
+// Captured before any class writes below, so the first scroll read needs no layout
+let lastScrollY = window.scrollY;
+
 // Theme switcher (initial theme resolved by inline script in <head>)
 const themeToggle = document.getElementById("theme-toggle");
 const themeIconMoon = document.getElementById("theme-icon-moon");
@@ -82,7 +85,6 @@ smallNavQuery.addEventListener("change", () => {
 syncMobileNav();
 
 // Auto-hide fixed header buttons and manage Back-to-Top
-let lastScrollY = window.scrollY;
 let headerTicking = false;
 const backToTop = document.getElementById("back-to-top");
 
