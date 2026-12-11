@@ -529,9 +529,7 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   .rail-bottom {
     justify-content: center;
   }
-}
 
-@media (max-width: 1023px) {
   .rail {
     padding-top: calc(max(1rem, env(safe-area-inset-top)) + 3.25rem);
   }
