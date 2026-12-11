@@ -1030,6 +1030,10 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   gap: 1.5rem;
 }
 
+.project-more {
+  margin-top: 1.5rem;
+}
+
 .project-row {
   display: flex;
   flex-direction: column;
