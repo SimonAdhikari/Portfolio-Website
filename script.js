@@ -1,6 +1,3 @@
-// Captured before any class writes below, so the first scroll read needs no layout
-let lastScrollY = window.scrollY;
-
 // Theme switcher (initial theme resolved by inline script in <head>)
 const themeToggle = document.getElementById("theme-toggle");
 const themeIconMoon = document.getElementById("theme-icon-moon");
@@ -85,14 +82,16 @@ smallNavQuery.addEventListener("change", () => {
 syncMobileNav();
 
 // Auto-hide fixed header buttons and manage Back-to-Top
+let lastScrollY = null;
 let headerTicking = false;
 const backToTop = document.getElementById("back-to-top");
 
 function syncHeaderVisibility() {
   const y = window.scrollY;
-  if (y < 10 || y < lastScrollY - 5) {
+  const isFirstSync = lastScrollY === null;
+  if (!isFirstSync && (y < 10 || y < lastScrollY - 5)) {
     document.body.classList.remove("header-hidden");
-  } else if (y > lastScrollY + 5 && y > 120) {
+  } else if (!isFirstSync && y > lastScrollY + 5 && y > 120) {
     document.body.classList.add("header-hidden");
     if (navOpen) {
       navOpen = false;
@@ -118,7 +117,9 @@ window.addEventListener(
   },
   { passive: true }
 );
-syncHeaderVisibility();
+// First sync runs in a frame callback, after the browser's own layout pass,
+// so its scroll read cannot force a reflow
+requestAnimationFrame(syncHeaderVisibility);
 
 // Back to top click behavior
 if (backToTop) {
