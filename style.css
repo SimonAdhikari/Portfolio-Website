@@ -1296,6 +1296,29 @@ body.header-hidden .rail-nav-toggle:not([hidden]) {
   background: #000;
 }
 
+/* About lead + FAQ */
+
+.about-lead {
+  max-width: 65ch;
+  margin-bottom: 1.5rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.faq-item h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.faq-item p {
+  color: var(--text-muted-color);
+  max-width: 65ch;
+}
+
 /* Footer */
 
 .footer {
