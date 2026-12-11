@@ -828,6 +828,12 @@ aside:has(.rail-nav-toggle:not([hidden])) .rail-nav {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
+/* In-text links stay underlined so they do not rely on color alone */
+.hero-desc a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1439,6 +1445,12 @@ aside:has(.rail-nav-toggle:not([hidden])) .rail-nav {
   color: var(--text-muted-color);
   font-size: 0.92rem;
   text-align: center;
+}
+
+/* In-text links stay underlined so they do not rely on color alone */
+.footer-credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* --- Back to Top Button --- */
